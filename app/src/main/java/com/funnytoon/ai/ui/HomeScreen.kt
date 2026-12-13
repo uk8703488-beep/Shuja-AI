@@ -1,105 +1,77 @@
-package com.funnytoon.ai.ui
+FunnyToon AI — Home Screen Redesign Prompt
 
-import android.graphics.BitmapFactory
-import android.net.Uri
-import androidx.activity.compose.rememberLauncherForActivityResult
-import androidx.activity.result.contract.ActivityResultContracts
-import androidx.compose.foundation.Image
-import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.*
-import androidx.compose.runtime.*
-import androidx.compose.ui.Alignment
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Brush
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.asImageBitmap
-import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
-import java.io.InputStream
+I have an existing Android app project named FunnyToon AI, built using Kotlin and Jetpack Compose.
 
-@Composable
-fun HomeScreen() {
-    var imageUri by remember { mutableStateOf<Uri?>(null) }
-    var bitmap by remember { mutableStateOf<android.graphics.Bitmap?>(null) }
-    var isLoading by remember { mutableStateOf(false) }
-    val context = LocalContext.current
+I want you to redesign its Home Screen with a premium, modern UI inspired by Google's Flow AI interface.
 
-    val launcher = rememberLauncherForActivityResult(
-        contract = ActivityResultContracts.GetContent()
-    ) { uri: Uri? ->
-        imageUri = uri
-        if (uri != null) {
-            try {
-                val inputStream: InputStream? = context.contentResolver.openInputStream(uri)
-                bitmap = BitmapFactory.decodeStream(inputStream)
-                inputStream?.close()
-            } catch (e: Exception) {
-                bitmap = null
-            }
-        }
-    }
+1. Design Style
 
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .background(
-                Brush.verticalGradient(
-                    colors = listOf(Color(0xFF667eea), Color(0xFF764ba2))
-                )
-            )
-            .padding(20.dp),
-        horizontalAlignment = Alignment.CenterHorizontally
-    ) {
-        Spacer(modifier = Modifier.height(30.dp))
-        Text("Shuja AI", fontSize = 38.sp, fontWeight = FontWeight.Bold, color = Color.White)
-        Text("Apni Photo Ko Cartoon Banao", fontSize = 15.sp, color = Color.White.copy(alpha = 0.85f))
-        Spacer(modifier = Modifier.height(24.dp))
+- Premium dark theme with a near-black background.
+- Minimal, clean and modern layout.
+- Rounded cards and subtle borders.
+- Beautiful typography and smooth animations.
+- Professional AI creative studio appearance.
+- Use purple and blue accents sparingly.
 
-        Card(
-            shape = RoundedCornerShape(24.dp),
-            modifier = Modifier.fillMaxWidth().height(300.dp)
-        ) {
-            if (bitmap != null) {
-                Image(
-                    bitmap = bitmap!!.asImageBitmap(),
-                    contentDescription = "Selected Photo",
-                    modifier = Modifier.fillMaxSize(),
-                    contentScale = ContentScale.Crop
-                )
-            } else {
-                Box(
-                    modifier = Modifier.fillMaxSize().background(Color(0xFFF0F0F0)),
-                    contentAlignment = Alignment.Center
-                ) {
-                    Text("Yahan tumhari photo ayegi", fontSize = 16.sp, color = Color.Gray)
-                }
-            }
-        }
+2. Home Screen Layout
 
-        Spacer(modifier = Modifier.height(20.dp))
-        Button(
-            onClick = { launcher.launch("image/*") },
-            modifier = Modifier.fillMaxWidth().height(52.dp),
-            shape = RoundedCornerShape(16.dp)
-        ) {
-            Text("📸 Photo Chuno", fontSize = 16.sp)
-        }
-        Spacer(modifier = Modifier.height(12.dp))
-        Button(
-            onClick = { isLoading = true },
-            enabled = imageUri != null && !isLoading,
-            modifier = Modifier.fillMaxWidth().height(52.dp),
-            shape = RoundedCornerShape(16.dp),
-            colors = ButtonDefaults.buttonColors(containerColor = Color(0xFFFF6B9D))
-        ) {
-            Text(if (isLoading) "Cartoon ban raha hai..." else "✨ Cartoon Banao", fontSize = 16.sp)
-        }
-        Spacer(modifier = Modifier.height(16.dp))
-        Text("Made with ❤️ by Shuja", color = Color.White.copy(alpha = 0.7f), fontSize = 13.sp)
-    }
-}
+Top Header
+
+- FunnyToon AI logo and app name.
+- Profile/settings icon.
+- Clean, minimal header.
+
+Main Creation Area
+
+- Large heading: "What will you create today?"
+- A large rounded prompt input box.
+- Placeholder: "Describe your cartoon video idea..."
+- Create button with an attractive gradient.
+- Image-to-cartoon and text-to-video options displayed as feature cards.
+
+Character Section
+
+- Heading: "Choose Your Character"
+- Horizontal scrolling character cards.
+- Display character artwork, emoji and names.
+- Selecting a character should open the existing video editor with that character selected.
+
+Quick Actions
+
+- Create New Video
+- My Projects
+- My Videos
+
+Bottom Navigation
+
+- Home
+- Create
+- Projects
+- Videos
+
+3. Important Functional Requirements
+
+- Preserve the existing project functionality.
+- Keep existing navigation working.
+- Keep the existing Video Editor, Projects and Videos screens functional.
+- Connect all buttons to their correct existing actions.
+- Do not add fake AI generation functionality.
+- Do not pretend that external AI services work without API integration.
+- Make the UI responsive for Android phones.
+- Use Jetpack Compose and Material 3.
+
+4. Important Coding Instructions
+
+First inspect the complete uploaded ZIP project.
+
+Modify the existing HomeScreen.kt and other files only when necessary.
+
+Do not delete existing features or rewrite the whole application unnecessarily.
+
+Preserve the package name, Gradle configuration, project structure and existing functionality.
+
+Fix all Kotlin compilation errors.
+
+Finally, return the complete updated Android Studio project as a new ZIP file that I can use to build an APK.
+
+My goal: Make FunnyToon AI look like a premium AI cartoon creation studio, inspired by Google Flow's clean interface, while keeping its original functionality.
